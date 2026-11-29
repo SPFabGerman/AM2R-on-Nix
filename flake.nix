@@ -8,6 +8,7 @@
   outputs = inputs: {
     packages = builtins.mapAttrs (system: pkgs: {
       hello = pkgs.hello;
+      am2r-run = pkgs.callPackage ./am2r-run.nix { };
 
       default = inputs.self.packages.${system}.hello;
     }) inputs.nixpkgs.legacyPackages;
