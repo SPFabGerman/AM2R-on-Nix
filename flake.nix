@@ -13,7 +13,7 @@
         message = ''
           This flake requires you to manually provide the AM2R_11.zip file.
           You need to add the file to the nix-store using the following command:
-            nix-store --add-fixed sha256 AM2R_11.zip
+            nix store add --mode flat AM2R_11.zip
           If you provided the correct file, then the resulting store path should be
             /nix/store/f6w2n65apa204ymxc1hlzc41mjav7cwk-AM2R_11.zip
           If you got a different store path, but are confident that you had the correct file, then you can change the hash manually in the flake.nix file.

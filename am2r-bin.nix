@@ -1,8 +1,8 @@
 {
-  writeShellApplication,
   am2r-autopatcher-src,
   am2r-files,
   am2r-run,
+  writeShellApplication,
 }:
 writeShellApplication {
   name = "am2r";

@@ -1,12 +1,9 @@
 {
-  gnused,
+  am2r-autopatcher-src,
+  am2r-zip,
+  stdenvNoCC,
   unzip,
   xdelta,
-  patchelf,
-  jre,
-  stdenvNoCC,
-  am2r-zip,
-  am2r-autopatcher-src,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "am2r-files";
@@ -14,11 +11,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   src = am2r-autopatcher-src;
 
   buildInputs = [
-    gnused
     unzip
     xdelta
-    patchelf
-    jre
   ];
 
   buildPhase = ''
