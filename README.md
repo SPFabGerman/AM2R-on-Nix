@@ -20,7 +20,20 @@ nix run --impure github:SPFabGerman/AM2R-on-Nix
 3. Enjoy!
 
 
-Note that if you have automatic garbage collection enabled, then you might want to prevent garbage collection of this flake by `build`ing the flake and generating a `result` symlink.
+Note that if you have automatic garbage collection enabled, then you might want to prevent garbage collection of this flake by generating a `result` symlink with 
+```sh
+nix build --impure github:SPFabGerman/AM2R-on-Nix
+```
+
+Alternatively, if you prefer a more manual process (for example if you want to install additional mods), this flake also supplies a development shell you can use:
+```sh
+nix develop github:SPFabGerman/AM2R-on-Nix
+```
+It sets up all required dependencies and libraries to both patch and run the game yourself with the [AM2R Autopatcher](https://github.com/AM2R-Community-Developers/AM2R-Autopatcher-Linux).
+You do not need to use `steam-run` to launch the game.
+(Currently you cannot create or run the AppImage version.
+Please instead create a native version of the game.
+To do this, run `./patcher.sh -z [PATHTOZIP] [-m]`.)
 
 ## Notes on global installations
 
@@ -35,8 +48,8 @@ I couldn't get controller support working.
 I don't know if this is an issue with AM2R itself not properly recognizing my controller, the Linux port or the fact that the game is run in a container.
 Any fixes or other recommendations would be appreciated.
 
-## Other Resources
+## Related Resources
 
-These resources have helped in the development of this flake and may be of further interest to you:
-- Some parts of the nix files (particularly the `am2r-run` derivation) was taken from the [AM2RLauncher Nixpkgs derivation](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/am/am2rlauncher/package.nix).
+These resources have helped in the development of this flake and may be of further interest:
+- Some parts of the nix files were inspired by the [AM2RLauncher Nixpkgs derivation](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/am/am2rlauncher/package.nix) (particularly the `am2r-run` part).
 - The patching itself is done by the [AM2R Autopatcher](https://github.com/AM2R-Community-Developers/AM2R-Autopatcher-Linux).

@@ -34,5 +34,9 @@
       am2r = pkgs.callPackage ./am2r-bin.nix { inherit (inputs.self.packages.${system}) am2r-autopatcher-src am2r-files am2r-run; };
       default = inputs.self.packages.${system}.am2r;
     }) inputs.nixpkgs.legacyPackages;
+
+    devShells = builtins.mapAttrs (system: pkgs: {
+      default = pkgs.callPackage ./devshell.nix { inherit (inputs.self.packages.${system}) am2r-autopatcher-src; };
+    }) inputs.nixpkgs.legacyPackages;
   };
 }
