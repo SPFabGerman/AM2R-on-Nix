@@ -30,8 +30,7 @@
       };
 
       am2r-files = pkgs.callPackage ./am2r-files.nix { inherit (inputs.self.packages.${system}) am2r-zip am2r-autopatcher-src; };
-      am2r-run = pkgs.callPackage ./am2r-run.nix { };
-      am2r = pkgs.callPackage ./am2r-bin.nix { inherit (inputs.self.packages.${system}) am2r-autopatcher-src am2r-files am2r-run; };
+      am2r = pkgs.callPackage ./am2r.nix { inherit (inputs.self.packages.${system}) am2r-autopatcher-src am2r-files; };
       default = inputs.self.packages.${system}.am2r;
     }) inputs.nixpkgs.legacyPackages;
 
