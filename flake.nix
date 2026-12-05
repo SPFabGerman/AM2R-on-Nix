@@ -29,8 +29,8 @@
         hash = "sha256-zba8B8OvlmS/IeXwX3JVcXhbHHi46eHiq21H6lpi8SA=";
       };
 
-      am2r-files = pkgs.callPackage ./am2r-files.nix { inherit (inputs.self.packages.${system}) am2r-zip am2r-autopatcher-src; };
-      am2r = pkgs.callPackage ./am2r.nix { inherit (inputs.self.packages.${system}) am2r-autopatcher-src am2r-files; };
+      am2r-unwrapped = pkgs.callPackage ./am2r-unwrapped.nix { inherit (inputs.self.packages.${system}) am2r-zip am2r-autopatcher-src; };
+      am2r = pkgs.callPackage ./am2r.nix { inherit (inputs.self.packages.${system}) am2r-autopatcher-src am2r-unwrapped; };
       default = inputs.self.packages.${system}.am2r;
     }) inputs.nixpkgs.legacyPackages;
 

@@ -6,7 +6,7 @@
   xdelta,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
-  pname = "am2r-files";
+  pname = "am2r-unwrapped";
   version = "1.5.5";
   src = am2r-autopatcher-src;
 
@@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preBuild
 
     mkdir -p build
-    bash $src/patcher.sh --hqmusic --prefix build --am2rzip ${am2r-zip}
+    bash $src/patcher.sh --hqmusic --systemwide --prefix build --am2rzip ${am2r-zip}
 
     runHook postBuild
   '';
@@ -28,6 +28,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preInstall
 
     cp -r build $out
+    # Overwrite symlink to point to nix-store
+    ln -sf $out/opt/am2r/runner $out/bin/am2r
+    # Fix executable path in desktop file
+    substituteInPlace $out/share/applications/AM2R.desktop \
+      --replace-fail "/build/source/build/opt/am2r/runner" "am2r"
 
     runHook postInstall
   '';
