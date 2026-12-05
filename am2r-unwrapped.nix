@@ -36,6 +36,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     cp -r build $out
     # Overwrite symlink to point to nix-store
     ln -sf $out/opt/am2r/runner $out/bin/am2r
+    mv $out/share/icons/hicolor/72x72/apps/am2r.icon $out/share/icons/hicolor/72x72/apps/am2r.png
     # Fix executable path in desktop file
     substituteInPlace $out/share/applications/AM2R.desktop \
       --replace-fail "/build/source/build/opt/am2r/runner" "am2r"
