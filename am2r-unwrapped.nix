@@ -1,9 +1,13 @@
 {
   am2r-autopatcher-src,
   am2r-zip,
+  lib,
   stdenvNoCC,
   unzip,
   xdelta,
+
+  highQualityMusic ? true,
+  patchOpenSSL ? false,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "am2r-unwrapped";
@@ -19,7 +23,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preBuild
 
     mkdir -p build
-    bash $src/patcher.sh --hqmusic --systemwide --prefix build --am2rzip ${am2r-zip}
+    bash $src/patcher.sh --systemwide --prefix build --am2rzip ${am2r-zip} \
+      ${lib.optionalString highQualityMusic "--hqmusic"} \
+      ${lib.optionalString patchOpenSSL "--patchopenssl"}
 
     runHook postBuild
   '';
